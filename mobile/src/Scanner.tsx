@@ -349,8 +349,11 @@ function Breakdown({ tally, lang }: { tally: Tally; lang: Lang }) {
 function Glass({ children, style, strong, testID }: { children: React.ReactNode; style?: any; strong?: boolean; testID?: string }) {
   return (
     <View testID={testID} style={[s.glass, style]}>
-      <BlurView intensity={strong ? 45 : 25} tint="dark" experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: strong ? 'rgba(6,12,18,0.45)' : 'rgba(6,12,18,0.22)' }]} />
+      {/* Real blur on iOS and web. Android's blur cannot sit over a live camera, so it gets a slightly darker tint instead. */}
+      {Platform.OS !== 'android' && <BlurView intensity={strong ? 45 : 25} tint="dark" style={StyleSheet.absoluteFill} />}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: Platform.OS === 'android'
+        ? (strong ? 'rgba(6,12,18,0.66)' : 'rgba(6,12,18,0.40)')
+        : (strong ? 'rgba(6,12,18,0.45)' : 'rgba(6,12,18,0.22)') }]} />
       {children}
     </View>
   );
